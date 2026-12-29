@@ -26,10 +26,6 @@ metadata:
   labels:
     run: app
   name: app
-  annotations:
-    haproxy.org/check: "true"
-    haproxy.org/forwarded-for: "true"
-    haproxy.org/load-balance: "roundrobin"
 spec:
   selector:
     run: app
@@ -45,6 +41,10 @@ metadata:
   name: test-ingress
 spec:
   ingressClassName: haproxy
+  tls:
+    - secretName: ingress-wildcard-tls
+      hosts:
+        - ciber-99.arriaga.eu
   rules:
     - host: ciber-99.arriaga.eu
       http:
